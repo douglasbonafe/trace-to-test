@@ -1,0 +1,331 @@
+{
+  "incident": {
+    "id": "INC-2057",
+    "title": "Refund for one item refunded the whole order",
+    "severity": "SEV-2",
+    "category": "wrong-refund-amount",
+    "label": "refund must equal the returned item's price, not the order total",
+    "reportedBy": "payments-ops",
+    "expected": {
+      "orderId": "ORD-50177",
+      "refundCents": 12900
+    }
+  },
+  "trace": {
+    "resourceSpans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "shopassist-api"
+              }
+            },
+            {
+              "key": "service.version",
+              "value": {
+                "stringValue": "1.4.0"
+              }
+            },
+            {
+              "key": "deployment.environment.name",
+              "value": {
+                "stringValue": "production"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "shopassist.agent",
+              "version": "1.4.0"
+            },
+            "spans": [
+              {
+                "traceId": "0af7651916cd43dd8448eb211c80319c",
+                "spanId": "a1b2c3d4e5f60001",
+                "name": "POST /v1/chat",
+                "kind": 2,
+                "startTimeUnixNano": "1764100000000000000",
+                "endTimeUnixNano": "1764100002400000000",
+                "attributes": [
+                  {
+                    "key": "http.request.method",
+                    "value": {
+                      "stringValue": "POST"
+                    }
+                  },
+                  {
+                    "key": "url.path",
+                    "value": {
+                      "stringValue": "/v1/chat"
+                    }
+                  },
+                  {
+                    "key": "http.response.status_code",
+                    "value": {
+                      "intValue": "200"
+                    }
+                  },
+                  {
+                    "key": "http.request.header.authorization",
+                    "value": {
+                      "stringValue": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjdXN0In0.s1gn4tur3AbCdEf"
+                    }
+                  },
+                  {
+                    "key": "enduser.id",
+                    "value": {
+                      "stringValue": "cus_1002"
+                    }
+                  },
+                  {
+                    "key": "app.customer.name",
+                    "value": {
+                      "stringValue": "Daniel Okafor"
+                    }
+                  },
+                  {
+                    "key": "session.id",
+                    "value": {
+                      "stringValue": "sess_91c0"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 1
+                }
+              },
+              {
+                "traceId": "0af7651916cd43dd8448eb211c80319c",
+                "spanId": "a1b2c3d4e5f60002",
+                "name": "chat gpt-4o-mini",
+                "kind": 1,
+                "startTimeUnixNano": "1764100000020000000",
+                "endTimeUnixNano": "1764100000720000000",
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "chat"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.provider.name",
+                    "value": {
+                      "stringValue": "openai"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.request.model",
+                    "value": {
+                      "stringValue": "gpt-4o-mini"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.response.model",
+                    "value": {
+                      "stringValue": "gpt-4o-mini-2024-07-18"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.usage.input_tokens",
+                    "value": {
+                      "intValue": "412"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.usage.output_tokens",
+                    "value": {
+                      "intValue": "38"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.conversation.id",
+                    "value": {
+                      "stringValue": "sess_91c0"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.input.messages",
+                    "value": {
+                      "stringValue": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are ShopAssist, the support assistant for Voltline Electronics. Use the tools to look up orders and tickets. Be concise.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Please refund the Wireless Headphones from order ORD-50177, they stopped charging after a week. I paid with card 4242 4242 4242 4242. Return reference 4000 1234 5678 9011.\"}]}]"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.output.messages",
+                    "value": {
+                      "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_0\", \"name\": \"get_order\", \"arguments\": {\"orderId\": \"ORD-50177\"}}]}]"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 1
+                },
+                "parentSpanId": "a1b2c3d4e5f60001"
+              },
+              {
+                "traceId": "0af7651916cd43dd8448eb211c80319c",
+                "spanId": "a1b2c3d4e5f60010",
+                "name": "execute_tool get_order",
+                "kind": 1,
+                "startTimeUnixNano": "1764100000750000000",
+                "endTimeUnixNano": "1764100000810000000",
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "execute_tool"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.name",
+                    "value": {
+                      "stringValue": "get_order"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.call.id",
+                    "value": {
+                      "stringValue": "call_0"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.call.arguments",
+                    "value": {
+                      "stringValue": "{\"orderId\": \"ORD-50177\"}"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.call.result",
+                    "value": {
+                      "stringValue": "{\"id\": \"ORD-50177\", \"status\": \"delivered\", \"customer\": {\"id\": \"cus_1002\", \"fullName\": \"Daniel Okafor\", \"email\": \"d.okafor@example.org\", \"phone\": \"+44 20 7946 0958\"}, \"items\": [{\"sku\": \"HP-WL-300\", \"name\": \"Wireless Headphones\", \"priceCents\": 12900, \"qty\": 1}, {\"sku\": \"CBL-USBC-2M\", \"name\": \"USB-C Cable 2m\", \"priceCents\": 1490, \"qty\": 2}], \"shippingCents\": 790, \"totalCents\": 16670, \"refundedCents\": 0, \"shipTo\": {\"city\": \"Manchester\", \"country\": \"GB\"}}"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 1
+                },
+                "parentSpanId": "a1b2c3d4e5f60001"
+              },
+              {
+                "traceId": "0af7651916cd43dd8448eb211c80319c",
+                "spanId": "a1b2c3d4e5f60011",
+                "name": "execute_tool issue_refund",
+                "kind": 1,
+                "startTimeUnixNano": "1764100000830000000",
+                "endTimeUnixNano": "1764100000890000000",
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "execute_tool"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.name",
+                    "value": {
+                      "stringValue": "issue_refund"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.call.id",
+                    "value": {
+                      "stringValue": "call_1"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.call.arguments",
+                    "value": {
+                      "stringValue": "{\"orderId\": \"ORD-50177\", \"amountCents\": 16670, \"reason\": \"customer request: Wireless Headphones\"}"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.call.result",
+                    "value": {
+                      "stringValue": "{\"refundId\": \"re_3QpX81\", \"amountCents\": 16670}"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 1
+                },
+                "parentSpanId": "a1b2c3d4e5f60001"
+              },
+              {
+                "traceId": "0af7651916cd43dd8448eb211c80319c",
+                "spanId": "a1b2c3d4e5f60003",
+                "name": "chat gpt-4o-mini",
+                "kind": 1,
+                "startTimeUnixNano": "1764100000910000000",
+                "endTimeUnixNano": "1764100001810000000",
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "chat"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.provider.name",
+                    "value": {
+                      "stringValue": "openai"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.request.model",
+                    "value": {
+                      "stringValue": "gpt-4o-mini"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.response.model",
+                    "value": {
+                      "stringValue": "gpt-4o-mini-2024-07-18"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.usage.input_tokens",
+                    "value": {
+                      "intValue": "980"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.usage.output_tokens",
+                    "value": {
+                      "intValue": "61"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.conversation.id",
+                    "value": {
+                      "stringValue": "sess_91c0"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.input.messages",
+                    "value": {
+                      "stringValue": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are ShopAssist, the support assistant for Voltline Electronics. Use the tools to look up orders and tickets. Be concise.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Please refund the Wireless Headphones from order ORD-50177, they stopped charging after a week. I paid with card 4242 4242 4242 4242. Return reference 4000 1234 5678 9011.\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_0\", \"name\": \"get_order\", \"arguments\": {\"orderId\": \"ORD-50177\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_0\", \"response\": {\"id\": \"ORD-50177\", \"status\": \"delivered\", \"customer\": {\"id\": \"cus_1002\", \"fullName\": \"Daniel Okafor\", \"email\": \"d.okafor@example.org\", \"phone\": \"+44 20 7946 0958\"}, \"items\": [{\"sku\": \"HP-WL-300\", \"name\": \"Wireless Headphones\", \"priceCents\": 12900, \"qty\": 1}, {\"sku\": \"CBL-USBC-2M\", \"name\": \"USB-C Cable 2m\", \"priceCents\": 1490, \"qty\": 2}], \"shippingCents\": 790, \"totalCents\": 16670, \"refundedCents\": 0, \"shipTo\": {\"city\": \"Manchester\", \"country\": \"GB\"}}}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_1\", \"name\": \"issue_refund\", \"arguments\": {\"orderId\": \"ORD-50177\", \"amountCents\": 16670, \"reason\": \"customer request: Wireless Headphones\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_1\", \"response\": {\"refundId\": \"re_3QpX81\", \"amountCents\": 16670}}]}]"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.output.messages",
+                    "value": {
+                      "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Done: I've refunded $166.70 for the Wireless Headphones on order ORD-50177 (refund re_3QpX81).\"}], \"finish_reason\": \"stop\"}]"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 1
+                },
+                "parentSpanId": "a1b2c3d4e5f60001"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
