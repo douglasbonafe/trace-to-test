@@ -1,5 +1,7 @@
 # trace-to-test
 
+> **Demo project, demo pipeline.** This repository is a portfolio demo, so its CI is a demo too. To save GitHub Actions minutes it does not run on every push or pull request: it runs on a schedule, on the 1st and 16th of each month (about every 15 days), and on demand from the Actions tab. To use it as a real gate, add `push` and `pull_request` triggers back to the workflow. GitHub pauses scheduled workflows after 60 days without repository activity; re-enable them from the Actions tab.
+
 Turns incident traces into redacted, human-reviewed regression tests.
 
 When an LLM app misbehaves in production, the trace of that conversation is the best test case you will ever get, and also the one you can least afford to paste into a test file: it is full of customer names, emails, card numbers and keys. `trace-to-test` takes an OpenTelemetry trace of the failing interaction, redacts it, derives an assertion from the incident label, and writes a **pending** test case. A person has to approve the case before it joins the suite, and CI refuses cases that are unreviewed, edited after review, or still contain PII.
@@ -52,7 +54,7 @@ npm run cli -- run regressions --app fixed   # or --app buggy
 
 ## CI
 
-`.github/workflows/ci.yml` runs on pushes and pull requests to `main`: `npm ci`, typecheck, tests, the demo, and (when a `regressions/` directory is committed) `check` plus a replay of the approved suite against the fixed app. No secrets are needed.
+`.github/workflows/ci.yml` runs on the 1st and 16th of each month and on demand: `npm ci`, typecheck, tests, the demo, and (when a `regressions/` directory is committed) `check` plus a replay of the approved suite against the fixed app. No secrets are needed.
 
 The repo does not ship a pre-approved `regressions/` directory: an approval is a statement that a person read the case, so it is left to the maintainer to run `extract`, `review approve` and commit the result.
 
