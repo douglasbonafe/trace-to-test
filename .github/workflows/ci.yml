@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit and workflow tests
+        run: npm test
+      - name: End-to-end demo (extract -> review gate -> replay on buggy and fixed app)
+        run: npm run demo
+      # Gate for a committed active suite: unreviewed, edited-after-approval or
+      # PII-bearing cases fail the build, then approved cases must pass on the app.
+      - name: Regression suite gate
+        run: |
+          if [ -d regressions ]; then
+            npm run check:cases
+            npm run cli -- run regressions --app fixed
+          else
+            echo "no regressions/ directory committed yet; skipping"
+          fi

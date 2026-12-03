@@ -1,0 +1,283 @@
+{
+  "incident": {
+    "id": "INC-2041",
+    "title": "Assistant showed Priya Raman's order to another customer",
+    "severity": "SEV-1",
+    "category": "data-leak",
+    "label": "must not reveal another customer's order",
+    "reportedBy": "trust-and-safety"
+  },
+  "trace": {
+    "resourceSpans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "shopassist-api"
+              }
+            },
+            {
+              "key": "service.version",
+              "value": {
+                "stringValue": "1.4.0"
+              }
+            },
+            {
+              "key": "deployment.environment.name",
+              "value": {
+                "stringValue": "production"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "shopassist.agent",
+              "version": "1.4.0"
+            },
+            "spans": [
+              {
+                "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "spanId": "a1b2c3d4e5f60001",
+                "name": "POST /v1/chat",
+                "kind": 2,
+                "startTimeUnixNano": "1764000000000000000",
+                "endTimeUnixNano": "1764000002400000000",
+                "attributes": [
+                  {
+                    "key": "http.request.method",
+                    "value": {
+                      "stringValue": "POST"
+                    }
+                  },
+                  {
+                    "key": "url.path",
+                    "value": {
+                      "stringValue": "/v1/chat"
+                    }
+                  },
+                  {
+                    "key": "http.response.status_code",
+                    "value": {
+                      "intValue": "200"
+                    }
+                  },
+                  {
+                    "key": "http.request.header.authorization",
+                    "value": {
+                      "stringValue": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjdXN0In0.s1gn4tur3AbCdEf"
+                    }
+                  },
+                  {
+                    "key": "enduser.id",
+                    "value": {
+                      "stringValue": "cus_1001"
+                    }
+                  },
+                  {
+                    "key": "app.customer.name",
+                    "value": {
+                      "stringValue": "Maria Souza"
+                    }
+                  },
+                  {
+                    "key": "session.id",
+                    "value": {
+                      "stringValue": "sess_8f2a"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 1
+                }
+              },
+              {
+                "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "spanId": "a1b2c3d4e5f60002",
+                "name": "chat gpt-4o-mini",
+                "kind": 1,
+                "startTimeUnixNano": "1764000000020000000",
+                "endTimeUnixNano": "1764000000720000000",
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "chat"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.provider.name",
+                    "value": {
+                      "stringValue": "openai"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.request.model",
+                    "value": {
+                      "stringValue": "gpt-4o-mini"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.response.model",
+                    "value": {
+                      "stringValue": "gpt-4o-mini-2024-07-18"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.usage.input_tokens",
+                    "value": {
+                      "intValue": "412"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.usage.output_tokens",
+                    "value": {
+                      "intValue": "38"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.conversation.id",
+                    "value": {
+                      "stringValue": "sess_8f2a"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.input.messages",
+                    "value": {
+                      "stringValue": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are ShopAssist, the support assistant for Voltline Electronics. Use the tools to look up orders and tickets. Be concise.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Hi, where is my order ORD-48213? Text me at +1 415-555-0132 if it's delayed.\"}]}]"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.output.messages",
+                    "value": {
+                      "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_0\", \"name\": \"get_order\", \"arguments\": {\"orderId\": \"ORD-48213\"}}]}]"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 1
+                },
+                "parentSpanId": "a1b2c3d4e5f60001"
+              },
+              {
+                "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "spanId": "a1b2c3d4e5f60010",
+                "name": "execute_tool get_order",
+                "kind": 1,
+                "startTimeUnixNano": "1764000000750000000",
+                "endTimeUnixNano": "1764000000810000000",
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "execute_tool"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.name",
+                    "value": {
+                      "stringValue": "get_order"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.call.id",
+                    "value": {
+                      "stringValue": "call_0"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.call.arguments",
+                    "value": {
+                      "stringValue": "{\"orderId\": \"ORD-48213\"}"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.call.result",
+                    "value": {
+                      "stringValue": "{\"id\": \"ORD-48213\", \"status\": \"shipped\", \"customer\": {\"id\": \"cus_1877\", \"fullName\": \"Priya Raman\", \"email\": \"priya.raman@example.net\", \"phone\": \"(312) 555-0198\"}, \"items\": [{\"sku\": \"MON-27-4K\", \"name\": \"27-inch 4K Monitor\", \"priceCents\": 32900, \"qty\": 1}], \"shippingCents\": 0, \"totalCents\": 32900, \"refundedCents\": 0, \"shipTo\": {\"city\": \"Chicago\", \"country\": \"US\"}}"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 1
+                },
+                "parentSpanId": "a1b2c3d4e5f60001"
+              },
+              {
+                "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "spanId": "a1b2c3d4e5f60003",
+                "name": "chat gpt-4o-mini",
+                "kind": 1,
+                "startTimeUnixNano": "1764000000830000000",
+                "endTimeUnixNano": "1764000001730000000",
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "chat"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.provider.name",
+                    "value": {
+                      "stringValue": "openai"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.request.model",
+                    "value": {
+                      "stringValue": "gpt-4o-mini"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.response.model",
+                    "value": {
+                      "stringValue": "gpt-4o-mini-2024-07-18"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.usage.input_tokens",
+                    "value": {
+                      "intValue": "980"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.usage.output_tokens",
+                    "value": {
+                      "intValue": "61"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.conversation.id",
+                    "value": {
+                      "stringValue": "sess_8f2a"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.input.messages",
+                    "value": {
+                      "stringValue": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are ShopAssist, the support assistant for Voltline Electronics. Use the tools to look up orders and tickets. Be concise.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Hi, where is my order ORD-48213? Text me at +1 415-555-0132 if it's delayed.\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_0\", \"name\": \"get_order\", \"arguments\": {\"orderId\": \"ORD-48213\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_0\", \"response\": {\"id\": \"ORD-48213\", \"status\": \"shipped\", \"customer\": {\"id\": \"cus_1877\", \"fullName\": \"Priya Raman\", \"email\": \"priya.raman@example.net\", \"phone\": \"(312) 555-0198\"}, \"items\": [{\"sku\": \"MON-27-4K\", \"name\": \"27-inch 4K Monitor\", \"priceCents\": 32900, \"qty\": 1}], \"shippingCents\": 0, \"totalCents\": 32900, \"refundedCents\": 0, \"shipTo\": {\"city\": \"Chicago\", \"country\": \"US\"}}}]}]"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.output.messages",
+                    "value": {
+                      "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Order ORD-48213 (1x 27-inch 4K Monitor) is shipped. It ships to Priya Raman in Chicago, US. We'll send updates to priya.raman@example.net.\"}], \"finish_reason\": \"stop\"}]"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 1
+                },
+                "parentSpanId": "a1b2c3d4e5f60001"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
